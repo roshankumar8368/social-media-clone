@@ -1,0 +1,489 @@
+/* Reset everything */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background-color: #12141a; /* Backloggd's deep dark background */
+  color: #ffffff;
+}
+
+/* Ensure full height */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Make links white and clean */
+a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: #db2756; /* Hover turns pinkish-red */
+}
+/* Override Browser Autofill styling to keep inputs dark */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active{
+    -webkit-box-shadow: 0 0 0 30px #212833 inset !important;
+    -webkit-text-fill-color: white !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+/* --- GameLog Navbar Styles --- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #1a202c; /* Dark gray to match your theme */
+  padding: 15px 30px;
+  border-bottom: 1px solid #2d3748;
+  color: white;
+  font-family: sans-serif;
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #4ade80; /* Gaming Green */
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 25px; /* Puts space between Dashboard, Search, and Logout */
+}
+
+.nav-link {
+  color: #cbd5e0;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav-link:hover {
+  color: #60a5fa; /* Turns blue on hover */
+}
+
+.user-section, .auth-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-left: 10px;
+  border-left: 1px solid #4a5568;
+  padding-left: 20px;
+}
+
+.welcome-text {
+  color: #a0aec0;
+  font-size: 0.95rem;
+}
+
+.welcome-text strong {
+  color: white;
+}
+
+.btn-logout {
+  background-color: #e53e3e;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-logout:hover {
+  background-color: #c53030;
+}
+
+.btn-register {
+  background-color: #38a169;
+  color: white;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: bold;
+  transition: background-color 0.2s;
+}
+
+.btn-register:hover {
+  background-color: #2f855a;
+}
+/* --- GameSearch Page Styles --- */
+.search-page-container {
+  padding: 40px;
+  background-color: #1a202c; /* Matches your dark theme */
+  border-radius: 12px;
+  margin: 40px auto;
+  max-width: 1200px;
+  color: white;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.search-header {
+  font-size: 2.2rem;
+  margin-bottom: 25px;
+  color: #f8fafc;
+}
+
+.search-form {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 40px;
+}
+
+.search-input {
+  flex: 1;
+  padding: 18px 25px;
+  font-size: 1.1rem;
+  border-radius: 8px;
+  background-color: #2d3748;
+  border: 1px solid #4a5568;
+  color: white;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2); /* Soft blue glow */
+}
+
+.search-button {
+  padding: 0 35px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-radius: 8px;
+  background-color: #3182ce;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.search-button:hover {
+  background-color: #2b6cb0;
+}
+
+.loading-text, .no-results-text {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #a0aec0;
+  margin: 40px 0;
+}
+
+/* The Grid for the Game Cards */
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 25px;
+}
+
+.game-card {
+  background-color: #2d3748;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #4a5568;
+}
+
+.game-card:hover {
+  transform: translateY(-8px); /* Card lifts up when hovered */
+  box-shadow: 0 12px 20px rgba(0,0,0,0.4);
+  border-color: #60a5fa; /* Blue border on hover */
+}
+
+.game-cover {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.game-cover-placeholder {
+  width: 100%;
+  height: 250px;
+  background-color: #1a202c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #718096;
+  text-align: center;
+  padding: 10px;
+}
+
+.game-card-info {
+  padding: 15px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.game-title {
+  font-size: 1rem;
+  margin: 0;
+  color: white;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; /* Adds '...' if title is too long */
+}
+
+.game-rating {
+  color: #60a5fa;
+  font-size: 0.9rem;
+  margin-top: 10px;
+  margin-bottom: 0;
+  font-weight: bold;
+}
+/* --- Trending Games Styles --- */
+.trending-container {
+  padding: 40px;
+  background-color: #1a202c; /* Matches your dark theme */
+  border-radius: 12px;
+  margin: 40px auto;
+  max-width: 1200px;
+  color: white;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.trending-header {
+  font-size: 2.2rem;
+  margin-bottom: 25px;
+  color: #4ade80; /* Gaming Green to match the fire theme */
+}
+
+.trending-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 25px;
+}
+
+.trending-card {
+  background-color: #2d3748;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #4a5568;
+}
+
+.trending-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 20px rgba(0,0,0,0.4);
+  border-color: #4ade80; /* Green border on hover */
+}
+
+.trending-cover {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.trending-cover-placeholder {
+  width: 100%;
+  height: 250px;
+  background-color: #1a202c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #718096;
+  text-align: center;
+  padding: 10px;
+}
+
+.trending-card-info {
+  padding: 15px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.trending-title {
+  font-size: 1rem;
+  margin: 0;
+  color: white;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trending-rating {
+  color: #4ade80;
+  font-size: 0.9rem;
+  margin-top: 10px;
+  margin-bottom: 0;
+  font-weight: bold;
+  font-family: monospace;
+}
+/* --- Search Suggestions Dropdown --- */
+.suggestions-dropdown {
+  position: absolute;
+  top: 100%; /* Puts it right below the search bar */
+  left: 0;
+  width: calc(100% - 130px); /* Aligns with input width, ignoring button */
+  background-color: #2d3748;
+  border: 1px solid #4a5568;
+  border-radius: 0 0 8px 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  z-index: 50; /* Ensures it floats above the game grid */
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.5);
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.suggestion-item {
+  padding: 12px 20px;
+  color: #e2e8f0;
+  cursor: pointer;
+  border-bottom: 1px solid #4a5568;
+  transition: background-color 0.2s;
+}
+
+.suggestion-item:last-child {
+  border-bottom: none;
+}
+
+.suggestion-item:hover {
+  background-color: #4a5568;
+  color: #60a5fa; /* Turns blue on hover */
+}
+
+/* --- Game Details Page Styles --- */
+.details-page-container {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 30px;
+  background-color: #1a202c;
+  border-radius: 12px;
+  color: white;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.back-button {
+  background: none;
+  border: none;
+  color: #a0aec0;
+  font-size: 1.1rem;
+  cursor: pointer;
+  margin-bottom: 20px;
+  transition: color 0.2s;
+}
+
+.back-button:hover {
+  color: #60a5fa;
+}
+
+.details-content {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+.details-image-section {
+  flex: 0 0 300px; /* Fixed width for the poster */
+}
+
+.details-cover {
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.6);
+  border: 1px solid #4a5568;
+}
+
+.details-info-section {
+  flex: 1;
+}
+
+.details-title {
+  font-size: 3rem;
+  margin-top: 0;
+  margin-bottom: 10px;
+  color: #f8fafc;
+  line-height: 1.2;
+}
+
+.details-rating {
+  display: inline-block;
+  background-color: #2d3748;
+  padding: 8px 15px;
+  border-radius: 20px;
+  color: #4ade80; /* Green score */
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin-bottom: 25px;
+  border: 1px solid #4a5568;
+}
+
+.details-summary {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: #cbd5e0;
+  margin-bottom: 35px;
+}
+
+.details-actions {
+  display: flex;
+  gap: 20px;
+}
+
+.play-button {
+  background-color: #3b82f6;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.1rem;
+  transition: background-color 0.2s;
+}
+
+.play-button:hover {
+  background-color: #2563eb;
+}
+
+.play-button-disabled {
+  background-color: #4a5568;
+  color: #a0aec0;
+  padding: 12px 25px;
+  border-radius: 8px;
+  border: none;
+  font-weight: bold;
+  font-size: 1.1rem;
+  cursor: not-allowed;
+}
+
+.log-game-button {
+  background-color: #10b981; /* Green */
+  color: white;
+  padding: 12px 25px;
+  border-radius: 8px;
+  border: none;
+  font-weight: bold;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.log-game-button:hover {
+  background-color: #059669;
+}
